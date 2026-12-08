@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* PHONE-WEB — Dala-inspired motion system */
+.dala-input {
+  border-bottom: 1px solid rgba(255,255,255,.22);
+  transition: border-color .25s ease, padding-left .25s ease;
+}
+.dala-input:focus {
+  border-bottom-color: #8052ff;
+  padding-left: 5px;
+}
+.dala-label {
+  display: block;
+  color: #9a9a9a;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.dala-primary {
+  min-height: 48px;
+  border-radius: 9999px;
+  background: #8052ff;
+  color: #fff;
+  padding: 14px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  transition: transform .25s ease, background .25s ease;
+}
+.dala-primary:hover {
+  background: #7040ed;
+  transform: translateY(-2px);
+}
+.dala-primary:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+.dala-ghost {
+  color: #9a9a9a;
+  font-size: 13px;
+  transition: color .2s ease;
+}
+.dala-ghost:hover {
+  color: #fff;
+}
+.dala-nav {
+  color: #9a9a9a;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: color .2s ease;
+}
+.dala-nav:hover,
+.dala-nav-active {
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.dala-reveal {
+  animation: dala-rise .9s cubic-bezier(.2,.7,.2,1) both;
+}
+.dala-delay-2 {
+  animation-delay: .18s;
+}
+@keyframes dala-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dala-reveal { animation: none; }
+  .dala-primary, .dala-input, .dala-ghost { transition: none; }
+}
+
+/* PHONE-WEB - Animations de la boutique publique */
+
+.dala-delay-1 {
+  animation-delay: 120ms;
+}
+
+.dala-delay-2 {
+  animation-delay: 240ms;
+}
+
+.dala-product-card {
+  opacity: 0;
+  animation: dala-product-appear 850ms cubic-bezier(.2,.7,.2,1) forwards;
+  transition: transform 350ms ease;
+}
+
+.dala-product-card:hover {
+  transform: translateY(-7px);
+}
+
+.dala-product-image {
+  transition:
+    transform 800ms cubic-bezier(.2,.7,.2,1),
+    opacity 500ms ease;
+}
+
+.dala-product-card:hover .dala-product-image {
+  filter: brightness(1.08);
+}
+
+.dala-whatsapp-button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 300ms ease,
+    background 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.dala-whatsapp-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(128, 82, 255, .25);
+}
+
+.dala-whatsapp-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,.18),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 650ms ease;
+}
+
+.dala-whatsapp-button:hover::after {
+  left: 140%;
+}
+
+@keyframes dala-product-appear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dala-product-card {
+    opacity: 1;
+    animation: none;
+    transition: none;
+  }
+
+  .dala-product-card:hover {
+    transform: none;
+  }
+
+  .dala-product-image,
+  .dala-whatsapp-button {
+    transition: none;
+  }
+
+  .dala-whatsapp-button::after {
+    display: none;
+  }
+}
