@@ -4,7 +4,7 @@ import { PrismaClient } from "@/generated/prisma/client";
 const connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {
-  throw new Error("DATABASE_URL est introuvable dans le fichier .env");
+  throw new Error("DATABASE_URL est introuvable dans les variables d'environnement.");
 }
 
 const adapter = new PrismaPg({ connectionString });
@@ -14,8 +14,7 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 export const prisma =
-  globalForPrisma.prisma ??
-  new PrismaClient({ adapter });
+  globalForPrisma.prisma ?? new PrismaClient({ adapter });
 
 if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
